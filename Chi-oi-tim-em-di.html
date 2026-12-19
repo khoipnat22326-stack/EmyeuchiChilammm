@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="vi" style="--corner-shape: round; --control-spacing: 8px; --cursor-interaction: default; --font-mono: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, menlo, consolas, &quot;Liberation Mono&quot;, monospace; --font-sans: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif; --font-size-base: 14px; --font-weight-normal: 430; --radius: 10px; --radius-2xl: 16px; --radius-lg: 10px; --radius-md: 8px; --radius-sm: 6px; --visualize-paint-gutter: 5px;"><head><script>globalThis.__codexVisualizationInitialGlobals={"statePersistence":"none","stateModelContext":"none","visualizationStyleVariables":{"--accent":"rgb(19, 52, 99)","--accent-foreground":"rgb(44, 103, 197)","--background":"oklab(0.209035 -0.000264946 -0.000538587)","--border":"rgba(255, 255, 255, 0.082)","--border-strong":"rgba(255, 255, 255, 0.157)","--card":"color-mix(in oklab, rgb(255, 255, 255) 5%, transparent)","--card-foreground":"rgb(255, 255, 255)","--corner-shape":"round","--control-spacing":"8px","--cursor-interaction":"default","--destructive":"rgb(226, 85, 7)","--font-mono":"ui-monospace, SFMono-Regular, \"SF Mono\", menlo, consolas, \"Liberation Mono\", monospace","--font-sans":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","--font-size-base":"14px","--font-weight-normal":"430","--foreground":"rgb(255, 255, 255)","--input":"rgba(255, 255, 255, 0.157)","--muted":"color-mix(in srgb, rgb(255, 255, 255) 10%, transparent)","--muted-foreground":"oklab(0.999994 -0.00081442 -0.00167708 / 0.498039)","--popover":"oklab(0.297161 -0.00026104 -0.000536864)","--popover-foreground":"rgb(255, 255, 255)","--primary":"rgb(44, 103, 197)","--primary-foreground":"rgb(13, 13, 13)","--radius":"10px","--radius-2xl":"16px","--radius-lg":"10px","--radius-md":"8px","--radius-sm":"6px","--ring":"rgb(2, 133, 255)","--secondary":"oklab(0.999994 -0.000229628 -0.000523006 / 0.0313726)","--secondary-foreground":"rgb(255, 255, 255)","--blue":"rgb(2, 133, 255)","--orange":"rgb(251, 106, 34)","--green":"rgb(4, 184, 76)","--red":"rgb(250, 66, 62)","--purple":"rgb(146, 79, 247)","--yellow":"rgb(255, 195, 0)","--visualize-paint-gutter":"5px","--viz-series-1":"rgb(44, 103, 197)","--viz-series-2":"#f79951","--viz-series-3":"#71d689","--viz-series-4":"#f28ec0","--viz-series-5":"#aa90f1","--viz-series-6":"#54ccc2"},"visualizationTheme":"dark"};</script>
+<style id="codex-visualization-host-theme" data-visualization-theme="dark">
+:root {}
+</style>
+<script>
+(() => {
+  // Host colors are defaults; later authored styles can give the same names
+  // their own meaning (for example, --muted as a chart's label color).
+  const hostStyles = document.getElementById("codex-visualization-host-theme");
+  const hostStyle = hostStyles.sheet.cssRules[0].style;
+  // Typography, geometry and interaction cursors still follow the host.
+  const styleForProperty = (property) =>
+    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|text-page-body$|visualize-paint-gutter$)/.test(property)
+      ? document.documentElement.style
+      : hostStyle;
+  const initialGlobals =
+    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
+  delete globalThis.__codexVisualizationInitialGlobals;
+  if (initialGlobals?.statePersistence != null) {
+    globalThis.openai ??= {};
+    globalThis.openai.statePersistence = initialGlobals.statePersistence;
+    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? "none";
+  }
+  if (!true) {
+    return;
+  }
+  let appliedProperties = [];
+  const applyHostStyleVariables = (styleVariables) => {
+    if (styleVariables == null || typeof styleVariables !== "object") {
+      return;
+    }
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-inline-inset", typeof styleVariables["--page-content-inline-inset"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-header", typeof styleVariables["--page-header-clearance"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-live", typeof styleVariables["--font-line-height-base"] === "string",
+    );
+    for (const property of appliedProperties) {
+      styleForProperty(property).removeProperty(property);
+    }
+    appliedProperties = [];
+    for (const [property, value] of Object.entries(styleVariables)) {
+      if (property.startsWith("--") && typeof value === "string") {
+        styleForProperty(property).setProperty(property, value);
+        appliedProperties.push(property);
+      }
+    }
+  };
+
+  const syncHostStyles = (globals) => {
+    applyHostStyleVariables(globals?.visualizationStyleVariables);
+    if (globals?.visualizationTheme != null) {
+      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
+    }
+    const sandboxDocument = globalThis.frameElement?.ownerDocument;
+    if (sandboxDocument != null && globals?.visualizationTheme != null) {
+      let colorSchemeMeta = sandboxDocument.querySelector(
+        'meta[name="color-scheme"]',
+      );
+      if (colorSchemeMeta == null) {
+        colorSchemeMeta = sandboxDocument.createElement("meta");
+        colorSchemeMeta.name = "color-scheme";
+        sandboxDocument.head.appendChild(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = globals.visualizationTheme;
+      sandboxDocument.documentElement.style.colorScheme =
+        globals.visualizationTheme;
+      // Paint the host surface behind transparent saved visualization documents.
+      sandboxDocument.documentElement.style.backgroundColor =
+        hostStyle.getPropertyValue("--background");
+    }
+  };
+
+  syncHostStyles(initialGlobals);
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    syncHostStyles(event.detail?.globals);
+  });
+})();
+</script>
+
+
+
+
+
+
+<script>
+(() => {
+  const reportEnvironmentError = (value) => {
+    const error = value instanceof Error ? value : new Error(String(value));
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_error__",
+        {
+          message: error.message,
+          name: error.name,
+          stack: error.stack,
+        },
+      )
+      .catch(() => {});
+  };
+  const scriptSourceForRepair = (source) => {
+    if (!source) { return ""; }
+    try {
+      const base = new globalThis.URL("https://visualization.invalid/");
+      const url = new globalThis.URL(source, base);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        return url.protocol;
+      }
+      url.username = "";
+      url.password = "";
+      url.search = "";
+      url.hash = "";
+      if (url.origin === base.origin && !source.startsWith("//")) {
+        return url.pathname;
+      }
+      return url.href;
+    } catch {
+      return "";
+    }
+  };
+
+  globalThis.addEventListener("error", (event) => {
+    if (event.target?.localName === "script") {
+      // A script's own onerror may render a fallback or load an alternative.
+      // Let that handler run; failures it throws still reach the global error path.
+      const handlesError = typeof event.target.onerror === "function";
+      globalThis.queueMicrotask(() => {
+        if (!handlesError && !event.defaultPrevented) {
+          const source = scriptSourceForRepair(
+            event.target.getAttribute("src")?.trim().slice(0, 2048),
+          );
+          const error = new Error(source
+            ? "Visualization script could not be loaded: " + source
+            : "Visualization script could not be loaded");
+          error.name = "VisualizationScriptLoadError";
+          reportEnvironmentError(error);
+        }
+      });
+    } else if (event.target === globalThis) {
+      // The browser defers resize notifications to another frame; no script threw.
+      if (event.error == null && (
+        event.message === "ResizeObserver loop completed with undelivered notifications." ||
+        event.message === "ResizeObserver loop limit exceeded"
+      )) {
+        return;
+      }
+      reportEnvironmentError(event.error ?? event.message);
+    }
+  }, true);
+  globalThis.addEventListener("unhandledrejection", (event) => {
+    reportEnvironmentError(event.reason);
+  });
+})();
+</script>
+<script id="codex-visualization-variants">
+(() => {
+  let previousSnapshot = "[]";
+  let roots = [];
+  const report = () => {
+    roots = Array.from(
+      document.querySelectorAll(".viz-carousel[data-active-variant]"),
+    ).slice(0, 32);
+    const selectedVariants = roots.flatMap((root, carousel) => {
+      const variant = root.dataset.activeVariant;
+      const label = root.getAttribute("aria-label")?.slice(0, 256);
+      return variant ? [{
+        carousel,
+        ...(label == null ? {} : { label }),
+        variant: variant.slice(0, 256),
+      }] : [];
+    });
+    const snapshot = JSON.stringify(selectedVariants);
+    if (snapshot !== previousSnapshot) {
+      previousSnapshot = snapshot;
+      void globalThis.openai.callTool("__codex_visualization_annotations__", {
+        type: "variants",
+        selectedVariants,
+      }).catch(() => {});
+    }
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => record.type === "attributes") || roots.some((root) => !root.isConnected)) {
+      report();
+    }
+  });
+  observer.observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-active-variant"],
+  });
+  report();
+  globalThis.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+})();
+</script>
+<script>
+(() => {
+  const selectorInRoot = (target, root) => {
+    const parts = [];
+    for (let element = target; element != null && parts.length < 64; element = element.parentElement) {
+      const id = element.id && globalThis.CSS?.escape?.(element.id);
+      if (id && id.length <= 256) {
+        const selector = ["#" + id, ...parts].join(" > ");
+        const matches = root.querySelectorAll(selector);
+        if (matches.length === 1 && matches[0] === target) {
+          return selector;
+        }
+      }
+      let index = 1;
+      for (let sibling = element.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling) {
+        if (sibling.localName === element.localName) { index += 1; }
+      }
+      const tag = globalThis.CSS?.escape?.(element.localName) ?? element.localName;
+      parts.unshift(tag + ":nth-of-type(" + index + ")");
+      if (parts.join(" > ").length > 1024) { return null; }
+      if (element.parentElement == null) {
+        const selector = parts.join(" > ");
+        const matches = root.querySelectorAll(selector);
+        return matches.length === 1 && matches[0] === target ? selector : null;
+      }
+    }
+    return null;
+  };
+  const describeTarget = (element) => {
+    if (element == null || !element.isConnected) { return undefined; }
+    const tagName = element.localName.toLowerCase();
+    if (!/^[a-z][a-z0-9-]{0,63}$/.test(tagName)) { return undefined; }
+    const parts = [];
+    let current = element;
+    for (let depth = 0; depth < 16; depth += 1) {
+      const root = current.getRootNode();
+      const selector = selectorInRoot(current, root);
+      if (selector == null) { return undefined; }
+      parts.unshift(selector);
+      if (root === document) {
+        const selector = parts.length === 1 ? parts[0] : "shadow:" + parts.join(">>>");
+        if (selector.length > 1024) { return undefined; }
+        const label = (element.getAttribute("aria-label") || element.getAttribute("title") || "")
+          .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu, " ")
+          .replace(/\s+/g, " ").trim().slice(0, 160);
+        return { selector, tagName, ...(label ? { label } : {}) };
+      }
+      if (!(root instanceof ShadowRoot) || root.mode !== "open") { return undefined; }
+      current = root.host;
+    }
+    return undefined;
+  };
+  let previousSnapshot = JSON.stringify({ isHovering: false });
+  const reportHover = (event, isHovering, isTouch = false, target) => {
+    const report = isTouch
+      ? { isHovering: false, pointerType: "touch" }
+      : { isHovering, ...(isHovering && target != null ? { target } : {}) };
+    const snapshot = JSON.stringify(report);
+    if (snapshot === previousSnapshot) {
+      return;
+    }
+    previousSnapshot = snapshot;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_hover__",
+        { ...report, eventTime: globalThis.performance.timeOrigin + event.timeStamp },
+      )
+      .catch(() => {});
+  };
+
+  let hoveredElement;
+  let isTouchHover = false;
+  let latestHover = null;
+  let latestResetTime = 0;
+  const handlePointerHover = (event) => {
+    const isTouch = event.pointerType === "touch";
+    const element = isTouch ? undefined : event.composedPath().find((element) => element instanceof Element);
+    latestHover = { event, element, isTouch };
+    if (event.type === "pointermove" && element === hoveredElement && isTouch === isTouchHover) {
+      return;
+    }
+    hoveredElement = element;
+    isTouchHover = isTouch;
+    reportHover(event, !isTouch, isTouch, isTouch ? undefined : describeTarget(element));
+  };
+  const clearHover = (event) => {
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    reportHover(event, false);
+  };
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    const resetTime = event.detail?.globals?.visualizationHoverReset;
+    if (typeof resetTime !== "number" || !Number.isFinite(resetTime) || resetTime <= latestResetTime) {
+      return;
+    }
+    latestResetTime = resetTime;
+    const latest = latestHover;
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    previousSnapshot = JSON.stringify({ isHovering: false });
+    // A host-observed exit can arrive after the pointer has already reentered.
+    if (latest != null && globalThis.performance.timeOrigin + latest.event.timeStamp > resetTime) {
+      latestHover = latest;
+      hoveredElement = latest.element;
+      isTouchHover = latest.isTouch;
+      reportHover(latest.event, !latest.isTouch, latest.isTouch,
+        latest.isTouch ? undefined : describeTarget(latest.element));
+    }
+  });
+  globalThis.addEventListener("pointerover", handlePointerHover, { capture: true });
+  // Moves between descendants in one shadow root do not emit pointerover outside
+  // that root. The identity guard avoids selector work while a target is unchanged.
+  globalThis.addEventListener("pointermove", handlePointerHover, { capture: true });
+  globalThis.addEventListener(
+    "pointerout",
+    (event) => {
+      if (event.pointerType !== "touch" && event.relatedTarget == null) {
+        clearHover(event);
+      }
+    },
+    { capture: true },
+  );
+  globalThis.addEventListener("pagehide", clearHover);
+})();
+</script>
+<script>
+(() => {
+  const report = (tool, args) => void globalThis.openai.callTool(tool, args).catch(() => {});
+  const reportInput = (method) => report("__codex_inline_visualization_input__", { method });
+  globalThis.addEventListener("pointerdown", () => reportInput("pointer"), { capture: true });
+  globalThis.addEventListener("keydown", (event) => {
+    if (!event.isComposing && event.key !== "Shift" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      reportInput(["Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key) ? "keyboard-navigation" : "keyboard");
+    }
+  }, { capture: true });
+
+  const bubbledClicks = new WeakSet();
+  globalThis.addEventListener("click", (event) => bubbledClicks.add(event));
+  globalThis.addEventListener("click", (event) => {
+    if (false && (!event.isTrusted || event.button !== 0 || event.detail === 0 ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || globalThis.getSelection()?.isCollapsed === false)) return;
+    // Capture the path before a control can remove itself. Custom delegated
+    // controls can opt in with data-visualization-interactive.
+    const elements = event.composedPath().filter((target) => target instanceof Element);
+    const control = elements.find((element) => element.matches("button, input, select, textarea, label, summary, a[href],\naudio[controls], video[controls], [onclick], [data-visualization-interactive],\n[contenteditable]:not([contenteditable=\"false\"]), [role~=\"button\"], [role~=\"checkbox\"],\n[role~=\"combobox\"], [role~=\"gridcell\"], [role~=\"link\"], [role~=\"listbox\"], [role~=\"menuitem\"],\n[role~=\"menuitemcheckbox\"], [role~=\"menuitemradio\"], [role~=\"option\"], [role~=\"radio\"],\n[role~=\"scrollbar\"], [role~=\"searchbox\"], [role~=\"slider\"], [role~=\"spinbutton\"],\n[role~=\"switch\"], [role~=\"tab\"], [role~=\"textbox\"], [role~=\"treeitem\"]"));
+    const widgetControl = event.isTrusted && control != null &&
+      !control.matches('img, [role~="img"]') &&
+      !elements.some((element) => element.matches('a[href], [role~="link"]'));
+    const isInteractiveTarget = control != null || elements.some((element) =>
+      (element.hasAttribute("tabindex") && element.tabIndex >= 0) || (false && element.onclick != null)) ||
+      (elements[0] != null && getComputedStyle(elements[0]).cursor === "pointer");
+    // Picking a Design target cancels native focus and can leave Escape in the wrapper.
+    if (event.isTrusted && event.button === 0 && globalThis.openai?.visualizationAnnotation?.active &&
+      globalThis.frameElement?.ownerDocument.hasFocus() && !document.hasFocus()) {
+      globalThis.focus();
+    }
+    // Use a task, not a microtask: native dispatch can run microtasks between
+    // listeners. Propagation flags are reset when dispatch finishes:
+    // https://dom.spec.whatwg.org/#concept-event-dispatch
+    globalThis.setTimeout(() => report("__codex_inline_visualization_click__", {
+      ...(widgetControl ? {widgetControl: true} : {}),
+      isInteractive: isInteractiveTarget || event.defaultPrevented ||
+        (event.bubbles && !bubbledClicks.has(event)),
+    }), 0);
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const handlesArrows = (element) => element.matches('input, textarea, select, [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="grid"], [role="tree"], [role="tablist"], [role="menu"]') ||
+    (element.scrollWidth > element.clientWidth && ["auto", "scroll"].includes(globalThis.getComputedStyle(element).overflowX));
+  globalThis.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    const arrow = event.key === "ArrowLeft" || event.key === "ArrowRight";
+    const shouldForward = () => globalThis.openai?.displayMode === "fullscreen" && (event.key === "Escape" || arrow);
+    if (!shouldForward()) return;
+    const elements = event.composedPath().filter((node) => node instanceof HTMLElement);
+    if (arrow && (elements[0]?.matches(":read-write") || elements.some(handlesArrows))) return;
+    // Let the widget handle the key before forwarding it across the sandbox.
+    globalThis.setTimeout(() => {
+      if (!event.defaultPrevented && shouldForward()) {
+        void globalThis.openai.callTool("__codex_inline_visualization_preview_key__", {
+          key: event.key,
+        }).catch(() => {});
+      }
+    }, 0);
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const tickets = new WeakMap();
+  globalThis[Symbol.for("openai.visualize.readiness")] = {
+    awaitReady(host) {
+      const ticket = { done: false };
+      tickets.set(host, ticket);
+      this.onChange?.();
+      return ticket;
+    },
+    ready(ticket) {
+      ticket.done = true;
+      this.onChange?.();
+    },
+    canReveal(host) {
+      const ticket = tickets.get(host);
+      if (ticket == null) return false;
+      // A closed panel needs its controls before it can draw.
+      return ticket.done || (host.clientWidth === 0 &&
+        Array.from(document.querySelectorAll("button, input, select, textarea, label, summary, a[href],\naudio[controls], video[controls], [onclick], [data-visualization-interactive],\n[contenteditable]:not([contenteditable=\"false\"]), [role~=\"button\"], [role~=\"checkbox\"],\n[role~=\"combobox\"], [role~=\"gridcell\"], [role~=\"link\"], [role~=\"listbox\"], [role~=\"menuitem\"],\n[role~=\"menuitemcheckbox\"], [role~=\"menuitemradio\"], [role~=\"option\"], [role~=\"radio\"],\n[role~=\"scrollbar\"], [role~=\"searchbox\"], [role~=\"slider\"], [role~=\"spinbutton\"],\n[role~=\"switch\"], [role~=\"tab\"], [role~=\"textbox\"], [role~=\"treeitem\"]"))
+          .some((control) => control.offsetHeight > 0));
+    },
+  };
+})();
+</script>
+
+
+
+
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chị Chi ơi, tìm em đi!</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff5ef;color:#62433e;font-family:"Segoe UI",Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:none;color:inherit;touch-action:manipulation}
+button:active{transform:translateY(3px)}
+button:focus-visible{outline:3px solid #ad709a;outline-offset:4px}
+main{max-width:540px;margin:auto;padding:18px 20px 32px;text-align:center;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-size:12px;font-weight:800;letter-spacing:2px;color:#aa766a}
+.sound{background:#fffdf8;border:1.5px solid #efdcd2;border-radius:50%;width:40px;height:40px;font-size:20px;box-shadow:0 3px #efded5}
+.scene{position:relative;overflow:hidden;border-radius:32px;background:#d6eee9;border:3px solid #fffdf6;box-shadow:0 5px 0 #eadad0}
+.scene svg{width:100%;display:block}
+h1{font-size:clamp(27px,6.8vw,37px);letter-spacing:-1.4px;margin:22px 0 8px;line-height:1.2;font-weight:900}
+h1 em{font-style:normal;color:#df6c82}
+p{font-size:15px;line-height:1.6;margin:8px 0;color:#946e65}
+.tag{display:inline-block;background:#fce1e4;color:#bc5a70;border-radius:30px;padding:8px 15px;font-size:12px;font-weight:800;letter-spacing:.6px}
+.primary{display:block;background:#ed8797;color:white;border:2px solid #d96e80;box-shadow:0 5px 0 #cf697b;border-radius:18px;padding:15px 28px;font-weight:800;font-size:17px;margin:22px auto 12px;width:100%;max-width:340px;transition:.15s}
+.primary:hover{background:#e9778b}
+.secondary{background:transparent;color:#ad7b70;font-size:13px;font-weight:600;padding:13px}
+.note{background:#fffdf8;border:1.5px solid #eeded3;border-radius:23px;padding:18px 14px;margin:20px auto 0;box-shadow:0 4px #f2e4da}
+.names{display:flex;align-items:center;justify-content:space-evenly;gap:8px}
+.names div{flex:1}
+.names b{font-size:14px;display:block;line-height:1.5}
+.names small{display:block;color:#b28c80;font-size:12px;margin-top:4px}
+.names i{font-style:normal;color:#e27d91;font-size:23px;animation:pulse 1.5s infinite}
+footer{font-size:11px;letter-spacing:.8px;color:#b48c80;margin-top:22px}
+.hidden{display:none!important}
+.stats{display:flex;justify-content:space-between;align-items:center;background:#fffdf8;border:1.5px solid #eddcd2;border-radius:17px;padding:12px 16px;margin:15px 0;font-size:13px;font-weight:700}
+.stats b{font-size:18px;display:block;margin-top:3px}
+.track{display:flex;gap:7px;margin:15px 0}
+.track span{height:7px;flex:1;border-radius:8px;background:#ebddd5}
+.track .done{background:#e98899}
+.track .current{background:#f4b9c3}
+.grid{display:grid;gap:10px;max-width:440px;margin:auto;perspective:900px}
+.card{position:relative;aspect-ratio:1/1.05;border-radius:18px;background:none;padding:0;perspective:700px}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.2,.7,.25,1)}
+.flip .inner,.match .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:grid;place-items:center;border-radius:17px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:repeating-linear-gradient(45deg,#f6b1be,#f6b1be 9px,#f8b9c4 9px,#f8b9c4 18px);border:2px solid #e693a3;box-shadow:0 4px #df8b9a}
+.back:before{content:"";position:absolute;inset:6px;border:1.5px dashed #fff0ed;border-radius:12px}
+.back svg{width:52%;filter:drop-shadow(0 2px 0 #dd92a0)}
+.front{transform:rotateY(180deg);background:#fffdf8;border:2px solid #f0d8c9;box-shadow:0 4px #e8d3c8}
+.front svg{width:75%}
+.match .front{background:#e2f4df;border-color:#b5d7ad;box-shadow:0 4px #b5d7ad}
+.match .front:after{content:"✓";position:absolute;right:5px;top:2px;font-size:13px;color:#6d9c68;font-weight:bold}
+.match{animation:pop .4s ease}
+.bubble{font-size:14px;background:#fffdf8;padding:12px 16px;border-radius:20px;margin:20px 0 8px;min-height:45px;line-height:1.5;border:1px solid #efddd2}
+.reward{font-size:65px;margin:20px 0 0;animation:float 2.5s infinite ease-in-out}
+.letter{background:#fffdf6;padding:25px 23px;border:1.5px solid #ecd9c8;border-radius:10px 10px 28px 28px;box-shadow:0 6px 0 #f1e0d4;text-align:left;margin:23px 0 10px;position:relative;line-height:1.85;font-size:15px}
+.letter p{color:#735449;line-height:1.85;margin:14px 0}
+.letter:before{content:"";width:86px;height:24px;position:absolute;top:-12px;left:calc(50% - 43px);background:#f7c2c5aa;transform:rotate(-4deg)}
+.signature{text-align:right;color:#d36e84;font-weight:800}
+.particle{position:fixed;pointer-events:none;z-index:99;animation:fall 3s ease-in forwards}
+.cloud{animation:drift 6s ease-in-out infinite}
+.cat{animation:float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.heart{animation:pulse 1.6s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes drift{50%{transform:translateX(12px)}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes pulse{50%{transform:scale(1.14)}}
+@keyframes pop{50%{transform:scale(1.08)}}
+@keyframes fall{from{transform:translateY(-30px) rotate(0);opacity:1}to{transform:translateY(110vh) rotate(450deg);opacity:.1}}
+@media(max-width:370px){main{padding:12px}.grid{gap:8px}.names b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">CHI &amp; KHÔI ♡</span><button class="sound" id="sound" aria-label="Bật tắt âm thanh">♫</button></header>
+<div class="scene" id="scene">
+<svg viewBox="0 0 480 250" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#cbe9ed"></stop><stop offset="1" stop-color="#fdf2d8"></stop></linearGradient>
+<pattern id="cloth" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#fff4e8"></rect><path d="M7 0V28M0 7H28" stroke="#f6b5ac" stroke-width="13" opacity=".67"></path></pattern>
+<g id="flower"><path d="M0 0v14" stroke="#76a779" stroke-width="2.5"></path><g fill="#fffdf0"><circle cx="-5" cy="0" r="4"></circle><circle cx="5" cy="0" r="4"></circle><circle cy="-5" r="4"></circle><circle cy="5" r="4"></circle></g><circle r="3.6" fill="#edbd5d"></circle></g>
+<g id="kitty" stroke="#72534a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 113Q75 122 64 95Q58 84 52 96" fill="none" stroke-width="13"></path>
+<path d="M34 113Q75 122 64 95Q58 84 52 96" fill="none" stroke="currentColor" stroke-width="7"></path>
+<ellipse cx="0" cy="100" rx="38" ry="34" fill="currentColor"></ellipse>
+<path d="M-46 40L-44 6Q-43 -2 -34 4L-15 17Q0 12 15 17L34 4Q43 -2 44 6L46 40Q55 79 0 83Q-55 79 -46 40Z" fill="currentColor"></path>
+<path d="M-37 13L-36 29L-24 22ZM37 13L36 29L24 22Z" fill="#efb0ac" stroke="none"></path>
+<ellipse cx="-19" cy="46" rx="4.5" ry="6" fill="#60463f" stroke="none"></ellipse>
+<ellipse cx="19" cy="46" rx="4.5" ry="6" fill="#60463f" stroke="none"></ellipse>
+<circle cx="-20" cy="44" r="1.5" fill="white" stroke="none"></circle><circle cx="18" cy="44" r="1.5" fill="white" stroke="none"></circle>
+<ellipse cx="-30" cy="57" rx="9" ry="5" fill="#f1a6a7" opacity=".8" stroke="none"></ellipse>
+<ellipse cx="30" cy="57" rx="9" ry="5" fill="#f1a6a7" opacity=".8" stroke="none"></ellipse>
+<path d="M-8 54Q-6 62 0 55Q6 62 8 54" fill="none" stroke-width="2.5"></path>
+<path d="M-3 51L0 54L3 51Z" fill="#b16f6b" stroke-width="1.5"></path>
+<ellipse cx="-24" cy="123" rx="15" ry="11" fill="currentColor"></ellipse>
+<ellipse cx="24" cy="123" rx="15" ry="11" fill="currentColor"></ellipse>
+<path d="M-21 85Q-32 106 -11 106M21 85Q32 106 11 106" fill="currentColor"></path>
+</g>
+</defs>
+<rect width="480" height="250" fill="url(#sky)"></rect>
+<circle cx="392" cy="49" r="29" fill="#ffe6a1"></circle>
+<g fill="#fffdf6" class="cloud"><path d="M24 66Q17 49 38 46Q42 21 66 33Q88 20 97 44Q125 43 122 66Z"></path><path d="M311 51Q302 38 319 34Q329 13 346 29Q368 19 374 39Q390 37 392 51Z"></path></g>
+<path d="M0 135Q75 76 178 138Q290 98 480 129V250H0Z" fill="#bedab6"></path>
+<path d="M0 157Q126 119 249 158Q385 106 480 157V250H0Z" fill="#9fcca0"></path>
+<path d="M0 182Q175 143 480 178V250H0Z" fill="#cde2a9"></path>
+<path d="M106 172L372 172L429 237L48 237Z" fill="url(#cloth)" stroke="#e8afa4" stroke-width="2"></path>
+<g opacity=".95"><use href="#flower" x="31" y="166"></use><use href="#flower" x="62" y="197"></use><use href="#flower" x="447" y="188"></use><use href="#flower" x="421" y="149"></use><use href="#flower" x="21" y="224"></use><use href="#flower" x="463" y="226"></use><use href="#flower" x="97" y="144"></use></g>
+<ellipse cx="239" cy="210" rx="132" ry="15" fill="#bc8c75" opacity=".15"></ellipse>
+<g transform="translate(180 73)"><g class="cat" color="#fffaf1"><use href="#kitty"></use>
+<g transform="translate(-30 14) rotate(-18)" fill="#ed8e9e" stroke="#895b55" stroke-width="2.5"><path d="M0 0Q-24 -18 -22 2Q-23 20 0 6Q24 20 22 2Q24 -18 0 0Z"></path><circle cy="3" r="6" fill="#f6acb6"></circle></g></g></g>
+<g transform="translate(298 73)"><g class="cat" color="#b9b8bd" style="animation-delay:-1.2s"><use href="#kitty"></use>
+<path d="M-12 20L-10 29M0 18V29M12 20L10 29" stroke="#88848b" stroke-width="5" stroke-linecap="round"></path>
+<path d="M-20 82Q0 89 20 82L18 89Q0 96 -18 89Z" fill="#86b7b7" stroke="#72534a" stroke-width="2"></path><circle cy="92" r="6" fill="#f7d171" stroke="#72534a" stroke-width="2"></circle></g></g>
+<g transform="translate(239 50)"><path class="heart" d="M0 25C-45 -2 -13 -23 0 -6C13 -23 45 -2 0 25Z" fill="#ef8799" stroke="#cc6f80" stroke-width="2.5"></path><path d="M-15 -4Q-12 -10 -7 -7" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"></path></g>
+<g transform="translate(238 198) rotate(-7)" stroke="#aa7666" stroke-width="2"><rect x="-26" y="-16" width="52" height="34" rx="5" fill="#fff6df"></rect><path d="M-25 -13L0 5L25 -13" fill="#fbe0c8"></path><path d="M0 10C-17 0 -5 -7 0 -1C5 -7 17 0 0 10Z" fill="#ec8293" stroke="none"></path></g>
+<g fill="#fff9de"><path d="M126 37L130 47L140 51L130 55L126 65L122 55L112 51L122 47Z"></path><path d="M364 85L367 92L374 95L367 98L364 105L361 98L354 95L361 92Z"></path></g>
+</svg>
+</div>
+<section id="home">
+<h1>Chị Chi ơi,<br><em>tìm em đi!</em></h1>
+<p>Khôi giấu một lá thư trong khu vườn nhỏ.<br>Chị iu có muốn tìm thử hông? ♡</p>
+<div class="note names">
+<div><b>Phan Quỳnh Chi</b><small>02.04.2005</small></div>
+<i>♥</i>
+<div><b>Phạm Nguyễn Anh Khôi</b><small>16.09.2008</small></div>
+</div>
+<button class="primary" onclick="start()">Chơi cùng em nào ♡</button>
+<button class="secondary" onclick="downloadGame()">↓ Tải game để gửi cho Chi</button>
+</section>
+<section id="game" class="hidden">
+<span class="tag" id="level"></span>
+<h1 id="title"></h1>
+<p>Lật hai thẻ giống nhau để ghép thành một đôi.</p>
+<div class="track" id="track"></div>
+<div class="stats">
+<div>Đã tìm thấy<b id="pairs">0/3</b></div>
+<div>Số lượt lật đôi<b id="moves">0</b></div>
+<div>Thời gian<b id="time">00:00</b></div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="bubble" id="message" aria-live="polite"></div>
+<button class="secondary" onclick="restart()">↻ Chơi lại màn này</button>
+<button class="secondary" onclick="home()">⌂ Trang đầu</button>
+</section>
+<section id="win" class="hidden">
+<div class="reward" id="gift"></div>
+<h1 id="winTitle"></h1>
+<p id="winText"></p>
+<div class="note" id="rewardText"></div>
+<button class="primary" id="next"></button>
+</section>
+<section id="end" class="hidden">
+<h1>Gửi <em>chị iu</em> của em ♡</h1>
+<div class="letter">
+<b>Phan Quỳnh Chi thân yêu,</b>
+<p>Chị tìm được em rồi nèee!</p>
+<p>Em làm chiếc game nhỏ này vì muốn được thấy chị cười. Nếu hôm nay chị hơi mệt, thì coi như đây là một cái ôm thật lâu của em nha.</p>
+<p>Em thích những lúc hai đứa cùng chơi game, thích được nghe chị kể chuyện linh tinh, thích cả những lúc chẳng làm gì mà vẫn có chị ở bên.</p>
+<p>Trong game, chị phải lật nhiều tấm thẻ mới tìm được một đôi. Còn em thì tìm được chị rồi, nên em chẳng muốn tìm ai khác nữa.</p>
+<p>Chúc cô gái sinh ngày 02.04.2005 của em luôn vui vẻ, được yêu thương và có thật nhiều ngày bình yên.</p>
+<p>Em nhớ chị. Em yêu chị nhiều lắm! ♡</p>
+<div class="signature">Em bé của chị,<br>Phạm Nguyễn Anh Khôi<br><small>16.09.2008</small></div>
+</div>
+<button class="primary" onclick="hug()" id="hug">Ôm Khôi một cái ♡</button>
+<p id="hugText" aria-live="polite"></p>
+<button class="secondary" onclick="start()">Chơi lại từ đầu</button>
+<button class="secondary" onclick="downloadGame()">↓ Tải game</button>
+</section>
+<footer>MADE WITH ♡ BY KHÔI · FOR CHI</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const original='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+let audio,on=true,stage=0,first=null,locked=false,pairs=0,moves=0,elapsed=0,timer,run=0,total=0,hugs=0;
+const stages=[
+{title:'Vườn dâu nhỏ',n:3,cols:3,gift:'🍓',reward:'Một hộp dâu ngọt dành cho chị Chi. Chị ăn hết cũng được, em để phần chị đó!'},
+{title:'Tiệm bánh hai đứa',n:6,cols:4,gift:'🍰',reward:'Phiếu đổi một buổi đi ăn bánh cùng Khôi. Chị chọn bánh, em ngồi ngắm chị ăn nha.'},
+{title:'Hẹn dưới trăng',n:8,cols:4,gift:'💌',reward:'Chị đã tìm được lá thư mà em giấu rồi. Mở nhẹ thôi nha, trong đó có cả trái tim em.'}
+];
+const icons=[
+['Dâu tây','<path fill="#f08086" d="M17 37Q17 18 50 25Q83 18 83 37Q83 67 50 88Q17 67 17 37Z"/><path fill="#89bd83" d="M50 32L27 16L43 18L50 6L57 18L75 15L64 30Z"/><path d="M32 43v3M49 37v3M68 43v3M42 65v3M59 65v3" stroke="#ffe8a8" stroke-width="5"/>'],
+['Thư tình','<rect x="10" y="23" width="80" height="57" rx="8" fill="#fff0ce"/><path d="M12 26L50 56L88 26" fill="#f4cfb3"/><path d="M50 68C14 46 40 33 50 45C60 33 86 46 50 68Z" fill="#ed8797"/>'],
+['Cá nhỏ','<path fill="#8dcbd1" d="M29 50L9 28V72L29 50Q54 10 91 50Q54 90 29 50Z"/><path fill="#b7e2e5" d="M42 33L53 17L65 31M42 67L53 83L65 69"/><circle cx="72" cy="45" r="4" fill="#69483f"/><path d="M61 39Q55 50 61 61" fill="none"/>'],
+['Bánh kem','<path d="M16 45L83 30V76L16 88Z" fill="#f6cd86"/><path d="M16 60L83 46V57L16 72Z" fill="#ef9aa3"/><path d="M16 45L48 16L83 30L83 43L16 57Z" fill="#fff5e8"/><circle cx="52" cy="21" r="11" fill="#e97a84"/><path d="M52 12Q53 4 64 5" fill="none" stroke="#7eaa72"/>'],
+['Hoa nhỏ','<path d="M50 55V88Q33 88 26 72Q43 71 50 83Q60 65 76 69Q70 84 50 88" fill="#90c58e"/><g fill="#efacbf"><circle cx="50" cy="24" r="16"/><circle cx="68" cy="39" r="16"/><circle cx="61" cy="58" r="16"/><circle cx="39" cy="58" r="16"/><circle cx="32" cy="39" r="16"/></g><circle cx="50" cy="42" r="16" fill="#ffdb83"/>'],
+['Gấu bông','<g fill="#d7a77e"><circle cx="25" cy="27" r="15"/><circle cx="75" cy="27" r="15"/><ellipse cx="50" cy="53" rx="39" ry="34"/></g><ellipse cx="50" cy="65" rx="20" ry="15" fill="#fbe1bd"/><circle cx="35" cy="47" r="3.5" fill="#62433e"/><circle cx="65" cy="47" r="3.5" fill="#62433e"/><path d="M45 59L50 64L55 59Z" fill="#62433e"/><path d="M43 67Q50 74 57 67" fill="none"/>'],
+['Mặt trăng','<path d="M68 12A40 40 0 1 0 88 70Q30 79 68 12Z" fill="#f9d47c"/><path d="M27 54Q32 60 37 54M43 54Q48 60 53 54" fill="none"/><path d="M76 20L80 30L91 34L80 38L76 48L72 38L61 34L72 30Z" fill="#f4a4ad"/>'],
+['Trái tim','<path d="M50 85C-31 34 28 -4 50 26C72 -4 131 34 50 85Z" fill="#e986a0"/><path d="M22 36Q23 25 33 25" stroke="#fff3e8" stroke-width="6" fill="none"/><path d="M38 51Q50 65 62 51" fill="none"/>']
+];
+const back='<svg viewBox="0 0 80 80"><g fill="#fff8eb"><ellipse cx="40" cy="52" rx="22" ry="16"/><ellipse cx="17" cy="32" rx="8" ry="11" transform="rotate(-25 17 32)"/><ellipse cx="33" cy="20" rx="8" ry="11"/><ellipse cx="51" cy="21" rx="8" ry="11"/><ellipse cx="65" cy="34" rx="8" ry="11" transform="rotate(25 65 34)"/></g><path d="M40 61C20 48 34 40 40 47C46 40 60 48 40 61Z" fill="#ef9bad"/></svg>';
+function beep(notes){
+if(!on)return;
+try{
+audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+audio.resume();
+notes.forEach((f,i)=>{
+let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.115;
+o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.095,t+.018);g.gain.exponentialRampToValueAtTime(.001,t+.32);
+o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.35);
+});
+}catch(e){}
+}
+$('sound').onclick=()=>{on=!on;$('sound').textContent=on?'♫':'×';$('sound').setAttribute('aria-pressed',String(on));beep([523,659])};
+function show(id){
+['home','game','win','end'].forEach(k=>$(k).classList.toggle('hidden',k!==id));
+$('scene').classList.toggle('hidden',id==='game');
+window.scrollTo(0,0);
+}
+function home(){run++;clearInterval(timer);show('home')}
+function start(){stage=0;total=0;hugs=0;beep([523,659,784]);restart()}
+function restart(){
+run++;clearInterval(timer);show('game');
+const s=stages[stage];
+first=null;locked=false;pairs=moves=elapsed=0;
+$('level').textContent='MÀN '+(stage+1)+' / 3';
+$('title').textContent=s.title;
+$('track').innerHTML=stages.map((_,i)=>'<span class="'+(i<stage?'done':i===stage?'current':'')+'"></span>').join('');
+$('message').textContent=['🐱 Em tin chị làm được mà!','🍰 Lần này có nhiều bánh hơn nè!','🌙 Sắp tìm thấy em rồi đó chị!'][stage];
+let deck=Array.from({length:s.n},(_,i)=>i);deck=deck.concat(deck);
+for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+$('grid').style.gridTemplateColumns='repeat('+s.cols+',1fr)';
+$('grid').innerHTML='';
+deck.forEach((v,i)=>{
+let b=document.createElement('button');
+b.className='card';b.dataset.v=v;b.setAttribute('aria-label','Thẻ '+(i+1));
+b.innerHTML='<div class="inner"><div class="face back">'+back+'</div><div class="face front"><svg viewBox="0 0 100 100" stroke="#765249" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+icons[v][1]+'</svg></div></div>';
+b.onclick=()=>pick(b);$('grid').appendChild(b);
+});
+stats();
+timer=setInterval(()=>{elapsed++;stats()},1000);
+}
+function stats(){
+$('pairs').textContent=pairs+'/'+stages[stage].n;
+$('moves').textContent=moves;
+$('time').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');
+}
+function pick(b){
+if(locked||b===first||b.classList.contains('match'))return;
+b.classList.add('flip');b.setAttribute('aria-label',icons[b.dataset.v][0]);
+beep([430+Number(b.dataset.v)*36]);
+if(!first){first=b;return}
+let a=first;first=null;locked=true;moves++;stats();
+let token=run;
+if(a.dataset.v===b.dataset.v){
+pairs++;stats();
+$('message').textContent=['Giỏi quá chị iuuu! ♡','Đúng là một đôi rồi nè!','Thưởng chị một cái thơm!','Chị nhớ siêu ghê á!','Chị và em cũng là một đôi đó!'][Math.floor(Math.random()*5)];
+setTimeout(()=>{
+if(token!==run)return;
+[a,b].forEach(c=>{c.classList.add('match');c.disabled=true});
+beep([659,784,988]);locked=false;
+if(pairs===stages[stage].n){
+clearInterval(timer);locked=true;
+setTimeout(()=>{if(token===run)win()},650)
+}
+},380);
+}else{
+$('message').textContent=['Hông sao, mình thử lại nha!','Em vẫn đang đợi chị nè ♡','Nhớ vị trí hai bạn này nha!'][Math.floor(Math.random()*3)];
+setTimeout(()=>{
+if(token!==run)return;
+[a,b].forEach(c=>{c.classList.remove('flip');c.setAttribute('aria-label','Thẻ úp')});
+locked=false;
+},950);
+}
+}
+function confetti(n=32){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+for(let i=0;i<n;i++){
+let el=document.createElement('span');el.className='particle';
+el.textContent=['♡','♥','✿','✦','❀'][Math.floor(Math.random()*5)];
+el.style.cssText='top:-30px;left:'+Math.random()*100+'vw;font-size:'+(13+Math.random()*22)+'px;color:'+['#ed8797','#e6b957','#a3c99a','#caa1c7'][i%4]+';animation-delay:'+Math.random()*.9+'s;animation-duration:'+(2+Math.random()*2)+'s';
+document.body.appendChild(el);setTimeout(()=>el.remove(),5200);
+}
+}
+function win(){
+show('win');confetti();beep([523,659,784,1047]);
+let s=stages[stage];total+=moves;
+$('gift').textContent=s.gift;
+$('winTitle').textContent=stage===2?'Chị tìm thấy em rồi!':'Chị Chi giỏi quá!';
+$('winText').textContent='Hoàn thành trong '+moves+' lượt ghép · '+$('time').textContent;
+$('rewardText').textContent=s.reward;
+$('next').textContent=stage===2?'Mở thư của Khôi ♡':'Đi tiếp cùng em →';
+$('next').onclick=()=>{
+if(stage<2){stage++;restart();beep([523,784])}
+else{show('end');$('hugText').textContent='Chị đã ghép đủ 17 đôi sau '+total+' lượt chơi.';$('hug').textContent='Ôm Khôi một cái ♡';confetti(48);beep([523,659,784,659,880,1047])}
+};
+}
+function hug(){
+hugs++;confetti(22);beep([659,784,988,1047]);
+$('hug').textContent='Ôm thêm cái nữa ♡ × '+hugs;
+$('hugText').textContent=['Khôi nhận được một cái ôm siêu ấm!','Em ôm chị lại gấp đôi nèee!','Hết muốn buông chị ra rồi đó.','Em yêu chị Chi nhất trên đời!'][Math.min(hugs-1,3)];
+}
+function downloadGame(){
+const blob=new Blob([original],{type:'text/html;charset=utf-8'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');a.href=url;a.download='Chi-oi-tim-em-di.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+</script></body></html>
